@@ -340,6 +340,31 @@ export default defineConfig({
 
 Помимо опции конфигурации `builder.buildApp`, плагины могут определять хук `buildApp`, чтобы участвовать в сборке приложения. Опция конфигурации и хуки плагинов выполняются в определённом порядке: сначала хуки с порядком `'pre'` или `null`, затем настроенный `builder.buildApp`, а потом хуки с порядком `'post'`. Внутри хука свойство `environment.isBuilt` сообщает, было ли окружение уже собрано, что позволяет плагину избежать повторной сборки.
 
+### Доступ к манифесту сборки через `environment.manifest` {#accessing-the-build-manifest-with-environment-manifest}
+
+После сборки окружения его [манифест сборки](/config/build-options#build-manifest) доступен в `environment.manifest`. Это позволяет плагину читать манифест уже собранного окружения прямо в хуке `buildApp`, не прибегая к записи и чтению с диска. Это распространённый приём — например, с помощью манифеста переносят ресурсы, сгенерированные в серверном окружении, в клиентский бандл.
+
+Манифест заполняется независимо от опции [`build.manifest`](/config/build-options#build-manifest), которая управляет только тем, записывается ли файл манифеста на диск. У каждого окружения есть собственный манифест.
+
+```js [vite.config.js]
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    {
+      name: 'read-manifest',
+      async buildApp(builder) {
+        const client = builder.environments.client
+        if (!client.isBuilt) {
+          await builder.build(client)
+        }
+        console.log('client manifest', client.manifest)
+      },
+    },
+  ],
+})
+```
+
 ### Программная сборка с помощью `createBuilder` {#building-programmatically-with-createbuilder}
 
 Чтобы запустить сборку приложения из своего кода, используйте `createBuilder` вместо самостоятельной функции `build`. `createBuilder` — это эквивалент `createServer` на этапе сборки: он обрабатывает конфигурацию и возвращает `ViteBuilder`, метод `buildApp` которого собирает все настроенные окружения. Вы также можете собрать одно конкретное окружение с помощью `builder.build(environment)`.
