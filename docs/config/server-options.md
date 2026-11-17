@@ -129,7 +129,9 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, '')
       },
-      // с RegEx: http://localhost:5173/fallback/ -> http://jsonplaceholder.typicode.com/
+      // с RegExp:
+      // http://localhost:5173/fallback/
+      //   -> http://jsonplaceholder.typicode.com/
       '^/fallback/.*': {
         target: 'http://jsonplaceholder.typicode.com',
         changeOrigin: true,
@@ -309,7 +311,7 @@ export default defineConfig({
 
 Опции для наблюдателя файловой системы, которые передаются в [chokidar](https://github.com/paulmillr/chokidar/tree/3.6.0#api).
 
-Когда включён режим `bundled-dev`, также принимаются опции watch из [Rolldown](https://rolldown.rs/reference/InputOptions.watch) (например, `usePolling`, `pollInterval`, `useDebounce`, `debounceDuration`, `include`, `exclude`). Опции, доступные только в chokidar, по-прежнему используются наблюдателем chokidar, который продолжает отслеживать файлы за пределами графа модулей, такие как зависимости файла конфигурации и env-файлы.
+Когда включён режим `bundled-dev`, также принимаются опции watch из [Rolldown](https://rolldown.rs/reference/InputOptions.watch) (например, `watcher.usePolling`, `watcher.pollInterval`, `watcher.useDebounce`, `watcher.debounceDuration`, `include`, `exclude`). Опции, доступные только в chokidar, по-прежнему используются наблюдателем chokidar, который продолжает отслеживать файлы за пределами графа модулей, такие как зависимости файла конфигурации и env-файлы.
 
 Наблюдатель сервера Vite следит за `root` и по умолчанию пропускает директории `.git/`, `node_modules/`, `test-results/`, а также `cacheDir` и `build.outDir` Vite. При обновлении отслеживаемого файла Vite применит HMR и обновит страницу только при необходимости.
 
@@ -376,16 +378,18 @@ createServer()
 
 ## server.fs.strict
 
-- **Тип:** `boolean`
+- **Тип:** `boolean | 'extended'`
 - **По умолчанию:** `true` (включено по умолчанию с версии Vite 2.7)
 
 Ограничьте обслуживание файлов за пределами корня рабочего пространства.
+
+Установите `'extended'`, чтобы применять проверки доступа также к модулям, загружаемым (`load`) плагинами, кроме модулей с ID, начинающимися с `\0`.
 
 ## server.fs.allow
 
 - **Тип:** `string[]`
 
-Ограничьте файлы, которые могут быть обслужены через `/@fs/`. Когда `server.fs.strict` установлен в `true`, доступ к файлам за пределами этого списка директорий, которые не импортируются из разрешённого файла, приведёт к ошибке 403.
+Ограничьте файлы, которые могут быть обслужены через `/@fs/`. Когда `server.fs.strict` установлен в `true` или `'extended'`, доступ к файлам за пределами этого списка директорий, которые не импортируются из разрешённого файла, приведёт к ошибке 403.
 
 Можно указать как директории, так и файлы.
 
