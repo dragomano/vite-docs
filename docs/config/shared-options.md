@@ -401,13 +401,15 @@ export default defineConfig({
 
 В зависимости от настроек препроцессора Vite может запускать препроцессоры в основном потоке, даже если эта опция не установлена в `0`.
 
-## css.devSourcemap
+## dev.sourcemap
 
-- **Экспериментально:** [Оставить отзыв](https://github.com/vitejs/vite/discussions/13845)
-- **Тип:** `boolean`
-- **По умолчанию:** `false`
+- **Экспериментально:** [Оставить отзыв на `dev.sourcemap.css`](https://github.com/vitejs/vite/discussions/13845)
+- **Тип:** `boolean | { js?: boolean; css?: boolean }`
+- **По умолчанию:** `{ js: true, css: false }`
 
 Включать ли карты источников во время разработки.
+
+Если задать `dev.sourcemap` значение `boolean`, карты источников будут включены и для JS, и для CSS.
 
 ## css.transformer
 
