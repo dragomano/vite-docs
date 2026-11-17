@@ -37,6 +37,35 @@ Environment API находится на стадии релиз-кандидат
   }
 ```
 
+## Регистрация безопасных модулей {#registering-safe-modules}
+
+Во время разработки плагины могут вызывать `this.environment.addSafeModule(id)`, чтобы разрешить загрузку модуля с уже разрешённым ID за пределами [`server.fs.allow`](/config/server-options#server-fs-allow).
+
+Для файловых модулей передавайте нормализованный абсолютный путь, при желании с query-строкой. Для нормализации путей файловой системы используйте утилиту Vite `normalizePath`. Метод регистрирует и полный ID, и путь без query-строки и хэша. Остальные варианты query-строки нужно регистрировать отдельно.
+
+Если плагин добавляет ссылку, которую Vite не может обнаружить с помощью анализа импортов, зарегистрируйте этот ID в том же хуке `transform`. Это позволит указанному модулю пройти проверку доступа, когда он будет запрошен позже.
+
+```ts
+import type { Plugin } from 'vite'
+
+// runtimeId — нормализованный абсолютный путь, при желании с query-строкой.
+// runtimeUrl — URL, который нужно вставить в трансформированный код.
+function runtimePlugin(runtimeId: string, runtimeUrl: string): Plugin {
+  return {
+    name: 'plugin-runtime',
+    transform: {
+      filter: { code: '__RUNTIME_URL__' },
+      handler(code) {
+        if (this.environment.mode === 'dev') {
+          this.environment.addSafeModule(runtimeId)
+        }
+        return code.replaceAll('__RUNTIME_URL__', JSON.stringify(runtimeUrl))
+      },
+    },
+  }
+}
+```
+
 ## Регистрация новых окружений с помощью хуков {#registering-new-environments-using-hooks}
 
 Плагины могут добавлять новые окружения в хуке `config`. Например, [поддержка RSC](/plugins/#vitejs-plugin-rsc) использует дополнительное окружение для создания отдельного графа модулей с условием `react-server`:
