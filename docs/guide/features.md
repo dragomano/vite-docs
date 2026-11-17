@@ -680,12 +680,50 @@ console.log(add(1, 2)) // 3
 
 Это соответствует [предложению по интеграции WebAssembly и ES-модулей](https://github.com/WebAssembly/esm-integration). Поскольку экземпляр модуля WebAssembly создаётся асинхронно, напрямую импортированный файл `.wasm` ведёт себя как асинхронный модуль и требует поддержки `await` верхнего уровня.
 
+Модули компилируются с включёнными предложениями [JS String Builtins](https://github.com/WebAssembly/js-string-builtins) и [Imported String Constants](https://github.com/WebAssembly/js-string-builtins), что соответствует загрузчику WebAssembly/ES Module Integration.
+
 ::: tip Поддержка TypeScript
 
 Поскольку типы файлов `.wasm` неизвестны, TypeScript будет сообщать об ошибках вида `Module '"*.wasm"' has no exported member 'add'`. Чтобы исправить это, включите [`allowArbitraryExtensions`](https://www.typescriptlang.org/tsconfig/#allowArbitraryExtensions) в своём `tsconfig.json` и создайте файл объявления рядом с вашим `.wasm`-файлом. При включённой опции `allowArbitraryExtensions` TypeScript будет искать файл объявления с именем `{имя_файла}.d.wasm.ts` при разрешении импорта `.wasm`. Например, для `add.wasm` создайте файл `add.d.wasm.ts`:
 
 ```ts [add.d.wasm.ts]
 export function add(a: number, b: number): number
+```
+
+:::
+
+::: details Поддержка импортов в фазе source
+
+#### Импорты в фазе source {#source-phase-imports}
+
+Предложение ESM Integration также определяет [импорты в фазе source](https://github.com/tc39/proposal-source-phase-imports) для файлов `.wasm`: они дают вам скомпилированный [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) без создания экземпляра — создание экземпляра остаётся полностью на вас. Это стандартный способ взять под контроль создание экземпляра, и он станет рекомендуемой альтернативой [`?init`](#manual-initialization), когда [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) будет выпущен как стабильная версия:
+
+```js
+import source mod from './example.wasm'
+
+// `mod` — это `WebAssembly.Module`; создавайте его экземпляр, когда (и как) захотите
+const instance = await WebAssembly.instantiate(mod)
+instance.exports.test()
+```
+
+Поскольку вы владеете `WebAssembly.Instance`, вы можете удовлетворить собственные импорты модуля и создавать столько его экземпляров, сколько нужно:
+
+```js
+import source mod from './example.wasm'
+
+const instance = await WebAssembly.instantiate(mod, {
+  './imports.js': {
+    someFunc: () => {
+      /* ... */
+    },
+  },
+})
+```
+
+Динамическая форма также разрешается в `WebAssembly.Module`:
+
+```js
+const mod = await import.source('./example.wasm')
 ```
 
 :::
@@ -725,7 +763,7 @@ init({
 
 ::: warning Для сборки под SSR поддерживаются только рантаймы, совместимые с Node.js
 
-Из-за отсутствия универсального способа загрузки файлов внутренняя реализация как прямого импорта `.wasm`, так и импорта `.wasm?init` использует модуль `node:fs`. Это означает, что данные возможности будут работать в SSR-сборках только в средах выполнения, совместимых с Node.js.
+Из-за отсутствия универсального способа загрузки файла внутренняя реализация прямых импортов `.wasm`, импортов в фазе source и `.wasm?init` полагается на модуль `node:fs`. Это означает, что эти возможности будут работать в SSR-сборках только в средах выполнения, совместимых с Node.js.
 
 :::
 
