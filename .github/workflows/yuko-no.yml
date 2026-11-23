@@ -2,7 +2,7 @@ name: yuki-no
 
 on:
   schedule:
-    - cron: "0 0 * * 2" # Every Tuesday
+    - cron: "23 4 * * 2" # Every Tuesday
   workflow_dispatch: # Manual trigger
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
           # Using an old commit hash will cause the initial action run to be very slow
           # as it processes each historical commit.
           # (Subsequent runs are faster as they skip previously processed commits.)
-          track-from: c8f7b280a2669733b84231c128c4926822b131d7
+          track-from: c11a671c2af3a0fa8db8345e684798a91fa105d7
 
           # Files to track (Glob patterns)
           include: |
