@@ -128,7 +128,7 @@ Vite теперь имеет поддержку запуска CSS-препро�
 
 ## Примите участие {#get-involved}
 
-Мы благодарны [900 участникам Vite Core](https://github.com/vitejs/vite/graphs/contributors) и разработчикам плагинов, интеграций, инструментов и переводов, которые продолжают развивать экосистему. Если вам нравится Vite, мы приглашаем вас участвовать и помогать нам. Ознакомьтесь с нашим [Руководством по участию](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md) и присоединяйтесь к [решению задач](https://github.com/vitejs/vite/issues), [обзору пулреквестов](https://github.com/vitejs/vite/pulls), ответам на вопросы в [обсуждениях на GitHub](https://github.com/vitejs/vite/discussions) и помощи другим в сообществе в [Vite Land](https://chat.vite.dev).
+Мы благодарны [900 участникам Vite Core](https://github.com/vitejs/vite/graphs/contributors) и разработчикам плагинов, интеграций, инструментов и переводов, которые продолжают развивать экосистему. Если вам нравится Vite, мы приглашаем вас участвовать и помогать нам. Ознакомьтесь с нашим [Руководством по участию](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md) и присоединяйтесь к [решению задач](https://github.com/vitejs/vite/issues), [обзору пул-реквестов](https://github.com/vitejs/vite/pulls), ответам на вопросы в [обсуждениях на GitHub](https://github.com/vitejs/vite/discussions) и помощи другим в сообществе в [Vite Land](https://chat.vite.dev).
 
 ## Благодарности {#acknowledgments}
 
