@@ -3,9 +3,9 @@
   <br>
   <a href="https://vite-docs.ru" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://vite-docs.ru/vite-light.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://vite-docs.ru/vite-dark.svg">
-      <img alt="vite logo" src="https://vite-docs.ru/vite-dark.svg" height="60">
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=vite&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=vite&amp;theme=light">
+      <img alt="vite logo" src="https://skillicons.dev/icons?i=vite&amp;theme=dark" height="60">
     </picture>
   </a>
   <br>
@@ -13,11 +13,61 @@
 </p>
 <br/>
 <p align="center">
-  <a href="https://npmjs.com/package/vite"><img src="https://img.shields.io/npm/v/vite.svg" alt="npm package"></a>
-  <a href="https://nodejs.org/en/about/previous-releases"><img src="https://img.shields.io/node/v/vite.svg" alt="node compatibility"></a>
-  <a href="https://github.com/vitejs/vite/actions/workflows/ci.yml"><img src="https://github.com/vitejs/vite/actions/workflows/ci.yml/badge.svg?branch=main" alt="build status"></a>
-  <a href="https://pr.new/vitejs/vite"><img src="https://developer.stackblitz.com/img/start_pr_dark_small.svg" alt="Создать пулреквест в StackBlitz Codeflow"></a>
-  <a href="https://chat.vite.dev"><img src="https://img.shields.io/badge/chat-discord-blue?style=flat&logo=discord" alt="discord chat"></a>
+  <a href="https://npmx.dev/package/vite" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=npm&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=npm&amp;theme=light">
+      <img alt="npm package" src="https://skillicons.dev/icons?i=npm&amp;theme=dark" height="40">
+    </picture>
+  </a>
+  <a href="https://nodejs.org/en/about/previous-releases" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs&amp;theme=light">
+      <img alt="node compatibility" src="https://skillicons.dev/icons?i=nodejs&amp;theme=dark" height="40">
+    </picture>
+  </a>
+  <a href="https://github.com/vitejs/vite/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=githubactions&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=githubactions&amp;theme=light">
+      <img alt="build status" src="https://skillicons.dev/icons?i=githubactions&amp;theme=dark" height="40">
+    </picture>
+  </a>
+  <a href="https://chat.vite.dev" target="_blank" rel="noopener noreferrer">
+    <img alt="discord chat" src="https://skillicons.dev/icons?i=discord" height="40">
+  </a>
+  <a href="https://github.com/dragomano/vite-docs" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=github&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=github&amp;theme=light">
+      <img alt="github repository" src="https://skillicons.dev/icons?i=github&amp;theme=dark" height="40">
+    </picture>
+  </a>
+  <a href="https://www.typescriptlang.org" target="_blank" rel="noopener noreferrer">
+    <img alt="typescript" src="https://skillicons.dev/icons?i=ts" height="40">
+  </a>
+  <a href="https://vuejs.dragomano.ru" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=vue&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=vue&amp;theme=light">
+      <img alt="vue" src="https://skillicons.dev/icons?i=vue&amp;theme=dark" height="40">
+    </picture>
+  </a>
+  <a href="https://pnpm.io" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=pnpm&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=pnpm&amp;theme=light">
+      <img alt="pnpm" src="https://skillicons.dev/icons?i=pnpm&amp;theme=dark" height="40">
+    </picture>
+  </a>
+  <a href="https://vitepress.dev" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=md&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=md&amp;theme=light">
+      <img alt="vitepress" src="https://skillicons.dev/icons?i=md&amp;theme=dark" height="40">
+    </picture>
+  </a>
 </p>
 <br/>
 
