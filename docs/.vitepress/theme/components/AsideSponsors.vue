@@ -1,5 +1,5 @@
 <template>
-  <a class="viteconf" href="https://viteconf.org/" target="_blank">
+  <a class="viteconf" href="https://viteconf.org/live" target="_blank">
     <img
       width="22"
       height="22"
@@ -9,7 +9,7 @@
     <span>
       <p class="extra-info">Строим вместе</p>
       <p class="heading">ViteConf 2026</p>
-      <p class="extra-info">15 октября, онлайн</p>
+      <p class="extra-info">Посмотреть записи</p>
     </span>
   </a>
 </template>
