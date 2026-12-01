@@ -212,8 +212,6 @@ export default defineConfig({
 
 Если вы использовали опции `esbuild.minify*` для управления минификацией, теперь используйте `build.rolldownOptions.output.minify`. Если использовали `esbuild.drop`, теперь доступны опции [`build.rolldownOptions.output.minify.compress.drop*`](https://oxc.rs/docs/guide/usage/minifier/dead-code-elimination).
 
-Сокращение имён свойств (property mangling) и связанные с ним опции не поддерживаются Oxc. Если они вам нужны — смотрите [oxc-project/oxc#15375](https://github.com/oxc-project/oxc/issues/15375).
-
 esbuild и Oxc Minifier делают немного разные предположения об исходном коде. Если подозреваете, что минификатор ломает ваш код, сравните эти предположения:
 
 - [Предположения esbuild при минификации](https://esbuild.github.io/api/#minify-considerations)
@@ -370,7 +368,6 @@ const plugin = {
   - Хук `shouldTransformCachedModule` ([rolldown#4389](https://github.com/rolldown/rolldown/issues/4389))
   - Хук `resolveImportMeta` ([rolldown#1010](https://github.com/rolldown/rolldown/issues/1010))
   - Хук `renderDynamicImport` ([rolldown#4532](https://github.com/rolldown/rolldown/issues/4532))
-  - Хук `resolveFileUrl`
 - Функции `parseAst` / `parseAstAsync` объявлены устаревшими в пользу `parseSync` / `parse`, у которых больше возможностей.
 - Комментарии удаляются до хука `renderChunk`, а не после хука `renderChunk`
 - Комментарии, кроме перечисленных [здесь](https://rolldown.rs/reference/OutputOptions.comments), перемещаются, в то время как Rollup удаляет комментарии только если удалён соответствующий код
