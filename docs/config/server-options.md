@@ -473,7 +473,7 @@ export default defineConfig({
 - **Тип:** `false | (sourcePath: string, sourcemapPath: string) => boolean`
 - **По умолчанию:** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`
 
-Определяет, следует ли игнорировать исходные файлы в sourcemap сервера, используемом для заполнения расширения sourcemap [`x_google_ignoreList`](https://developer.chrome.com/articles/x-google-ignore-list/).
+Определяет, игнорировать или нет исходные файлы в серверной карте исходников (sourcemap), используемой для заполнения поля `ignoreList` карты исходников (ранее известного как [расширение карты исходников `x_google_ignoreList`](https://developer.chrome.com/articles/x-google-ignore-list/)).
 
 `server.sourcemapIgnoreList` является эквивалентом [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) для dev-сервера. Разница между этими двумя параметрами конфигурации заключается в том, что функция Rolldown вызывается с относительным путём для `sourcePath`, в то время как `server.sourcemapIgnoreList` вызывается с абсолютным путём. В процессе разработки большинство модулей имеют карту и источник в одной папке, поэтому относительный путь для `sourcePath` — это само имя файла. В таких случаях вместо этого удобно использовать абсолютные пути.
 
