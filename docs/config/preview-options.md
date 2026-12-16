@@ -94,5 +94,6 @@ export default defineConfig({
 ## preview.headers
 
 - **Тип:** `OutgoingHttpHeaders`
+- **По умолчанию:** [`server.headers`](./server-options#server-headers)
 
 Укажите заголовки ответа сервера.
