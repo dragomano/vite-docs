@@ -9,7 +9,7 @@ minimumReleaseAgeExclude:
   - '@voidzero-dev/vitepress-theme@5.0.6 || 5.0.7'
   - '@types/node@26.3.0 || 26.5.0'
   - '@iconify/vue@5.0.3 || 5.0.4'
-  - vite@8.3.3 || 8.3.7
+  - vite@8.3.3 || 8.3.7 || 8.4.4
   - '@rolldown/binding-android-arm-eabi@1.2.18 || 1.3.1'
   - '@rolldown/binding-android-arm64@1.2.18 || 1.3.1'
   - '@rolldown/binding-darwin-arm64@1.2.18 || 1.3.1'
